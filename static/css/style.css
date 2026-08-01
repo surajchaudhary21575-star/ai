@@ -1,0 +1,17 @@
+body {
+  background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+  min-height: 100vh;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+}
+
+.table th {
+  background: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}

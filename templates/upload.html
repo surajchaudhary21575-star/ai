@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Upload Resume</h4>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Candidate</label>
+            <select class="form-select" name="candidate_id" required>
+              {% for candidate in candidates %}
+              <option value="{{ candidate.id }}">{{ candidate.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Job</label>
+            <select class="form-select" name="job_id" required>
+              {% for job in jobs %}
+              <option value="{{ job.id }}">{{ job.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Resume (PDF or DOCX)</label>
+            <input type="file" class="form-control" name="resume" required>
+          </div>
+          <button class="btn btn-primary">Upload and Screen</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

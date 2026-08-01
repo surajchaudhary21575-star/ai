@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card border-primary shadow-sm">
+      <div class="card-body">
+        <h5>Total Candidates</h5>
+        <h2>{{ total_candidates }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-success shadow-sm">
+      <div class="card-body">
+        <h5>Total Jobs</h5>
+        <h2>{{ total_jobs }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-warning shadow-sm">
+      <div class="card-body">
+        <h5>Average Match Score</h5>
+        <h2>{{ avg_score }}%</h2>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Top 10 Candidates</h5>
+        <canvas id="rankingChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Quick Links</h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><a href="{{ url_for('jobs') }}">Manage Jobs</a></li>
+          <li class="list-group-item"><a href="{{ url_for('candidates') }}">Manage Candidates</a></li>
+          <li class="list-group-item"><a href="{{ url_for('upload_resume') }}">Upload Resume</a></li>
+          <li class="list-group-item"><a href="{{ url_for('results') }}">View Reports</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const labels = [{% for item in top_candidates %}'{{ item.name }}'{% if not loop.last %},{% endif %}{% endfor %}];
+const scores = [{% for item in top_candidates %}{{ item.score }}{% if not loop.last %},{% endif %}{% endfor %}];
+window.renderRankingChart(labels, scores);
+</script>
+{% endblock %}

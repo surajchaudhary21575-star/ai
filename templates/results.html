@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4 class="mb-3">Screening Results</h4>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Candidate</th><th>Job</th><th>Score</th><th>Matched Skills</th><th>Missing Skills</th><th>Report</th></tr>
+      </thead>
+      <tbody>
+        {% for item in results %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.title }}</td>
+          <td>{{ item.score }}%</td>
+          <td>{{ item.matched_skills }}</td>
+          <td>{{ item.missing_skills }}</td>
+          <td>
+            {% if item.report_path %}
+              <a href="{{ url_for('download_report', result_id=item.id) }}" class="btn btn-sm btn-outline-primary">Download PDF</a>
+            {% else %}
+              <span class="text-muted">Pending</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
